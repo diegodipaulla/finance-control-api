@@ -1,0 +1,615 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2024-11-01T00:00:00.000Z",
+  "__export_source": "insomnia.desktop.app:v2023.5.8",
+  "resources": [
+    {
+      "_id": "wrk_finance_control",
+      "_type": "workspace",
+      "name": "Finance Control API",
+      "description": "API completa para controle financeiro pessoal com Django REST Framework",
+      "scope": "collection"
+    },
+    {
+      "_id": "env_base",
+      "_type": "environment",
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://localhost:8000/api/v1",
+        "access_token": "",
+        "refresh_token": "",
+        "user_id": "",
+        "category_entrada_id": "",
+        "category_saida_id": "",
+        "transaction_id": ""
+      },
+      "parentId": "wrk_finance_control"
+    },
+    {
+      "_id": "req_register",
+      "_type": "request",
+      "name": "1. Registrar Usuário",
+      "method": "POST",
+      "url": "{{ _.base_url }}/auth/register/",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"username\": \"usuario_teste\",\n  \"email\": \"usuario@teste.com\",\n  \"password\": \"SenhaForte123!\",\n  \"password_confirm\": \"SenhaForte123!\",\n  \"first_name\": \"Usuario\",\n  \"last_name\": \"Teste\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "description": "Registra um novo usuário no sistema e retorna tokens JWT",
+      "parentId": "fld_auth"
+    },
+    {
+      "_id": "req_login",
+      "_type": "request",
+      "name": "2. Login (Obter JWT)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/auth/login/",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"username\": \"usuario_teste\",\n  \"password\": \"SenhaForte123!\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "description": "Faz login e retorna access_token e refresh_token. COPIE o access_token para a variável de ambiente!",
+      "parentId": "fld_auth"
+    },
+    {
+      "_id": "req_refresh",
+      "_type": "request",
+      "name": "3. Refresh Token",
+      "method": "POST",
+      "url": "{{ _.base_url }}/auth/refresh/",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"refresh\": \"{{ _.refresh_token }}\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "description": "Renova o access_token usando o refresh_token",
+      "parentId": "fld_auth"
+    },
+    {
+      "_id": "req_profile_get",
+      "_type": "request",
+      "name": "4. Ver Perfil",
+      "method": "GET",
+      "url": "{{ _.base_url }}/auth/profile/",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.access_token }}"
+        }
+      ],
+      "description": "Visualiza os dados do usuário autenticado",
+      "parentId": "fld_auth"
+    },
+    {
+      "_id": "req_profile_update",
+      "_type": "request",
+      "name": "5. Atualizar Perfil",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/auth/profile/",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"first_name\": \"Usuario\",\n  \"last_name\": \"Atualizado\",\n  \"email\": \"novo@email.com\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.access_token }}"
+        }
+      ],
+      "description": "Atualiza informações do perfil do usuário",
+      "parentId": "fld_auth"
+    },
+    {
+      "_id": "req_logout",
+      "_type": "request",
+      "name": "6. Logout",
+      "method": "POST",
+      "url": "{{ _.base_url }}/auth/logout/",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"refresh\": \"{{ _.refresh_token }}\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.access_token }}"
+        }
+      ],
+      "description": "Faz logout invalidando o refresh_token",
+      "parentId": "fld_auth"
+    },
+    {
+      "_id": "req_categories_list",
+      "_type": "request",
+      "name": "1. Listar Categorias",
+      "method": "GET",
+      "url": "{{ _.base_url }}/categories/",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.access_token }}"
+        }
+      ],
+      "description": "Lista todas as categorias do usuário autenticado",
+      "parentId": "fld_categories"
+    },
+    {
+      "_id": "req_categories_create_entrada",
+      "_type": "request",
+      "name": "2. Criar Categoria (Entrada)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/categories/",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Salário\",\n  \"type\": \"entrada\",\n  \"description\": \"Salário mensal\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.access_token }}"
+        }
+      ],
+      "description": "Cria uma categoria de entrada. COPIE o ID retornado!",
+      "parentId": "fld_categories"
+    },
+    {
+      "_id": "req_categories_create_saida",
+      "_type": "request",
+      "name": "3. Criar Categoria (Saída)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/categories/",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Alimentação\",\n  \"type\": \"saida\",\n  \"description\": \"Mercado, restaurantes e delivery\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.access_token }}"
+        }
+      ],
+      "description": "Cria uma categoria de saída. COPIE o ID retornado!",
+      "parentId": "fld_categories"
+    },
+    {
+      "_id": "req_categories_create_more",
+      "_type": "request",
+      "name": "4. Criar Mais Categorias",
+      "method": "POST",
+      "url": "{{ _.base_url }}/categories/",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Transporte\",\n  \"type\": \"saida\",\n  \"description\": \"Uber, gasolina, manutenção\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.access_token }}"
+        }
+      ],
+      "description": "Execute várias vezes mudando name/type para criar mais categorias",
+      "parentId": "fld_categories"
+    },
+    {
+      "_id": "req_categories_filter_entrada",
+      "_type": "request",
+      "name": "5. Filtrar Categorias (Entrada)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/categories/?type=entrada",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.access_token }}"
+        }
+      ],
+      "description": "Filtra apenas categorias de entrada",
+      "parentId": "fld_categories"
+    },
+    {
+      "_id": "req_categories_filter_saida",
+      "_type": "request",
+      "name": "6. Filtrar Categorias (Saída)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/categories/?type=saida",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.access_token }}"
+        }
+      ],
+      "description": "Filtra apenas categorias de saída",
+      "parentId": "fld_categories"
+    },
+    {
+      "_id": "req_categories_search",
+      "_type": "request",
+      "name": "7. Buscar Categoria",
+      "method": "GET",
+      "url": "{{ _.base_url }}/categories/?search=salário",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.access_token }}"
+        }
+      ],
+      "description": "Busca categorias por nome",
+      "parentId": "fld_categories"
+    },
+    {
+      "_id": "req_categories_detail",
+      "_type": "request",
+      "name": "8. Detalhar Categoria",
+      "method": "GET",
+      "url": "{{ _.base_url }}/categories/{{ _.category_entrada_id }}/",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.access_token }}"
+        }
+      ],
+      "description": "Obtém detalhes de uma categoria específica",
+      "parentId": "fld_categories"
+    },
+    {
+      "_id": "req_categories_update",
+      "_type": "request",
+      "name": "9. Atualizar Categoria",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/categories/{{ _.category_entrada_id }}/",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"description\": \"Descrição atualizada\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.access_token }}"
+        }
+      ],
+      "description": "Atualiza uma categoria",
+      "parentId": "fld_categories"
+    },
+    {
+      "_id": "req_transactions_list",
+      "_type": "request",
+      "name": "1. Listar Transações",
+      "method": "GET",
+      "url": "{{ _.base_url }}/transactions/",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.access_token }}"
+        }
+      ],
+      "description": "Lista todas as transações do usuário",
+      "parentId": "fld_transactions"
+    },
+    {
+      "_id": "req_transactions_create_entrada",
+      "_type": "request",
+      "name": "2. Criar Transação (Entrada)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/transactions/",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"category\": {{ _.category_entrada_id }},\n  \"type\": \"entrada\",\n  \"amount\": \"5000.00\",\n  \"date\": \"2024-11-01\",\n  \"description\": \"Salário de novembro\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.access_token }}"
+        }
+      ],
+      "description": "Cria uma transação de entrada (receita)",
+      "parentId": "fld_transactions"
+    },
+    {
+      "_id": "req_transactions_create_saida",
+      "_type": "request",
+      "name": "3. Criar Transação (Saída)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/transactions/",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"category\": {{ _.category_saida_id }},\n  \"type\": \"saida\",\n  \"amount\": \"350.00\",\n  \"date\": \"2024-11-05\",\n  \"description\": \"Compras no mercado\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.access_token }}"
+        }
+      ],
+      "description": "Cria uma transação de saída (despesa)",
+      "parentId": "fld_transactions"
+    },
+    {
+      "_id": "req_transactions_create_multiple",
+      "_type": "request",
+      "name": "4. Criar Várias Transações",
+      "method": "POST",
+      "url": "{{ _.base_url }}/transactions/",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"category\": {{ _.category_saida_id }},\n  \"type\": \"saida\",\n  \"amount\": \"120.00\",\n  \"date\": \"2024-11-10\",\n  \"description\": \"Uber para o trabalho\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.access_token }}"
+        }
+      ],
+      "description": "Execute várias vezes com dados diferentes para popular o banco",
+      "parentId": "fld_transactions"
+    },
+    {
+      "_id": "req_transactions_filter_type",
+      "_type": "request",
+      "name": "5. Filtrar por Tipo",
+      "method": "GET",
+      "url": "{{ _.base_url }}/transactions/?type=saida",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.access_token }}"
+        }
+      ],
+      "description": "Filtra transações por tipo (entrada ou saida)",
+      "parentId": "fld_transactions"
+    },
+    {
+      "_id": "req_transactions_filter_category",
+      "_type": "request",
+      "name": "6. Filtrar por Categoria",
+      "method": "GET",
+      "url": "{{ _.base_url }}/transactions/?category={{ _.category_saida_id }}",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.access_token }}"
+        }
+      ],
+      "description": "Filtra transações por categoria específica",
+      "parentId": "fld_transactions"
+    },
+    {
+      "_id": "req_transactions_filter_date",
+      "_type": "request",
+      "name": "7. Filtrar por Data",
+      "method": "GET",
+      "url": "{{ _.base_url }}/transactions/?date_from=2024-11-01&date_to=2024-11-30",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.access_token }}"
+        }
+      ],
+      "description": "Filtra transações por período de datas",
+      "parentId": "fld_transactions"
+    },
+    {
+      "_id": "req_transactions_filter_month",
+      "_type": "request",
+      "name": "8. Filtrar por Mês",
+      "method": "GET",
+      "url": "{{ _.base_url }}/transactions/?month=2024-11",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.access_token }}"
+        }
+      ],
+      "description": "Filtra transações de um mês específico (YYYY-MM)",
+      "parentId": "fld_transactions"
+    },
+    {
+      "_id": "req_transactions_search",
+      "_type": "request",
+      "name": "9. Buscar Transações",
+      "method": "GET",
+      "url": "{{ _.base_url }}/transactions/?search=mercado",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.access_token }}"
+        }
+      ],
+      "description": "Busca transações por descrição ou categoria",
+      "parentId": "fld_transactions"
+    },
+    {
+      "_id": "req_transactions_stats",
+      "_type": "request",
+      "name": "10. Estatísticas",
+      "method": "GET",
+      "url": "{{ _.base_url }}/transactions/stats/",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.access_token }}"
+        }
+      ],
+      "description": "Obtém estatísticas: total de entradas, saídas e saldo",
+      "parentId": "fld_transactions"
+    },
+    {
+      "_id": "req_transactions_detail",
+      "_type": "request",
+      "name": "11. Detalhar Transação",
+      "method": "GET",
+      "url": "{{ _.base_url }}/transactions/{{ _.transaction_id }}/",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.access_token }}"
+        }
+      ],
+      "description": "Obtém detalhes de uma transação específica",
+      "parentId": "fld_transactions"
+    },
+    {
+      "_id": "req_transactions_update",
+      "_type": "request",
+      "name": "12. Atualizar Transação",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/transactions/{{ _.transaction_id }}/",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"amount\": \"450.00\",\n  \"description\": \"Descrição atualizada\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.access_token }}"
+        }
+      ],
+      "description": "Atualiza uma transação existente",
+      "parentId": "fld_transactions"
+    },
+    {
+      "_id": "req_transactions_delete",
+      "_type": "request",
+      "name": "13. Deletar Transação",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/transactions/{{ _.transaction_id }}/",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.access_token }}"
+        }
+      ],
+      "description": "Deleta uma transação",
+      "parentId": "fld_transactions"
+    },
+    {
+      "_id": "req_reports_summary",
+      "_type": "request",
+      "name": "1. Resumo Geral",
+      "method": "GET",
+      "url": "{{ _.base_url }}/reports/summary/",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.access_token }}"
+        }
+      ],
+      "description": "Relatório completo com totais gerais e por categoria",
+      "parentId": "fld_reports"
+    },
+    {
+      "_id": "req_reports_period",
+      "_type": "request",
+      "name": "2. Resumo por Período",
+      "method": "GET",
+      "url": "{{ _.base_url }}/reports/summary/?date_from=2024-11-01&date_to=2024-11-30",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.access_token }}"
+        }
+      ],
+      "description": "Relatório filtrado por período de datas",
+      "parentId": "fld_reports"
+    },
+    {
+      "_id": "req_reports_month",
+      "_type": "request",
+      "name": "3. Resumo Mensal",
+      "method": "GET",
+      "url": "{{ _.base_url }}/reports/summary/?month=2024-11",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.access_token }}"
+        }
+      ],
+      "description": "Relatório de um mês específico (YYYY-MM)",
+      "parentId": "fld_reports"
+    },
+    {
+      "_id": "fld_auth",
+      "_type": "request_group",
+      "name": "🔐 Autenticação",
+      "description": "Endpoints de registro, login e gerenciamento de usuários",
+      "parentId": "wrk_finance_control"
+    },
+    {
+      "_id": "fld_categories",
+      "_type": "request_group",
+      "name": "📁 Categorias",
+      "description": "CRUD de categorias de entrada e saída",
+      "parentId": "wrk_finance_control"
+    },
+    {
+      "_id": "fld_transactions",
+      "_type": "request_group",
+      "name": "💰 Transações",
+      "description": "CRUD de transações financeiras com filtros avançados",
+      "parentId": "wrk_finance_control"
+    },
+    {
+      "_id": "fld_reports",
+      "_type": "request_group",
+      "name": "📊 Relatórios",
+      "description": "Relatórios financeiros e resumos",
+      "parentId": "wrk_finance_control"
+    }
+  ]
+}

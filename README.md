@@ -4,6 +4,8 @@
 ![Django](https://img.shields.io/badge/django-5.0-green.svg)
 ![DRF](https://img.shields.io/badge/DRF-3.14+-orange.svg)
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
+![GitHub](https://img.shields.io/github/license/diegodipaulla/finance-control-api)
+![GitHub stars](https://img.shields.io/github/stars/diegodipaulla/finance-control-api)
 
 **Finance Control API** é uma API REST profissional para controle financeiro pessoal, desenvolvida com Django 5 e Django REST Framework. Permite gerenciar transações, categorias e gerar relatórios financeiros detalhados.
 
@@ -29,7 +31,7 @@
 ### 1. Clone o repositório
 
 ```bash
-git clone https://github.com/seu-usuario/finance-control-api.git
+git clone https://github.com/diegodipaulla/finance-control-api.git
 cd finance-control-api
 ```
 
@@ -408,13 +410,13 @@ Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para ma
 
 ## 👨‍💻 Autor
 
-Desenvolvido com ❤️ por [Seu Nome]
+Desenvolvido com ❤️ por [Diego Di Paulla](https://github.com/diegodipaulla)
 
 ## 📞 Contato
 
-- Email: seu-email@example.com
-- LinkedIn: [Seu LinkedIn](https://linkedin.com/in/seu-perfil)
-- GitHub: [@seu-usuario](https://github.com/seu-usuario)
+- GitHub: [@diegodipaulla](https://github.com/diegodipaulla)
+- LinkedIn: [Diego Di Paulla](https://linkedin.com/in/diegodipaulla)
+- Email: diegodipaulla@outlook.com
 
 ---
 
